@@ -26,3 +26,14 @@ void Print_Group_Students(int num) {
         }
     }
 }
+
+
+const Student* Find_Student(int id) {
+    for (int a = 0; a < students.size(); a++) {
+        if (students[a].getid() == id) {
+            std::cout << "Student found!" << std::endl;
+            return &students[a];
+        }
+    }
+    return nullptr;
+}

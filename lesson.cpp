@@ -15,3 +15,13 @@ bool Lesson_Creation(int id, std::string course, std::vector<int> groups, std::s
     std::cout << "Lesson card created." << std::endl;
     return true;
 }
+
+const Lesson* Find_Lesson(int id) {
+    for (int a = 0; a < lessons.size(); a++) {
+        if (lessons[a].getid() == id) {
+            std::cout << "Lesson found!" << std::endl;
+            return &lessons[a];
+        }
+    }
+    return nullptr;
+}

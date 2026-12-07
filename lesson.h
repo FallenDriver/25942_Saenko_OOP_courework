@@ -27,3 +27,5 @@ class Lesson {
 
 
 bool Lesson_Creation(int id, std::string course, std::vector<int> groups, std::string date, std::string time);
+
+const Lesson* Find_Lesson(int id);
