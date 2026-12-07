@@ -17,3 +17,12 @@ bool Student_Card_Creation(int id, std::string name, int num) {
             std::cout << "Student card created." << std::endl;
             return true;
 }
+
+
+void Print_Group_Students(int num) {
+    for (int a = 0; a < students.size(); a++) {
+        if (students[a].getgroup() == num) {
+            std::cout << students[a].getname() << std::endl;
+        }
+    }
+}
