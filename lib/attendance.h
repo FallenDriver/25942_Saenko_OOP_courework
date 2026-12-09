@@ -1,12 +1,14 @@
 #pragma once
-#include <string>
-
+#include "student.h"
 
 class Attendance {
     private:
         int student_id;
         int lesson_id;
         bool appearance;
+        
+
+
     public:
         Attendance(int student, int lesson, bool visit) : student_id(student), lesson_id(lesson), appearance(visit)
         { }
@@ -23,4 +25,5 @@ class Attendance {
 };
 
 
-bool Attendance_Creation(int student_id, int lesson_id, bool visit);
+
+

@@ -24,6 +24,5 @@ class Student {
 
 };
 
-bool Student_Card_Creation(int id, std::string name, int num);
 
-const Student* Find_Student(int id);
+

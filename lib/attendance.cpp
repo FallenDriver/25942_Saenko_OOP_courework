@@ -2,11 +2,10 @@
 #include "attendance.h"
 #include "student.h"
 #include "lesson.h"
+#include "AttendanceSystem.h"
 #include <vector>
 
-std::vector<Attendance> visits;
-
-bool Attendance_Creation(int student_id, int lesson_id, bool visit) {
+bool AttendanceSystem::Attendance_Creation(int student_id, int lesson_id, bool visit) {
     if (const Student* student = Find_Student(student_id)) {
         if (const Lesson* lesson = Find_Lesson(lesson_id)) {
             if (student == nullptr || lesson == nullptr) {
@@ -33,6 +32,8 @@ bool Attendance_Creation(int student_id, int lesson_id, bool visit) {
         }
     }
     return false;
-}
+};
+
+
 
 

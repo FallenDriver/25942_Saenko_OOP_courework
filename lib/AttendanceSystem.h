@@ -1,0 +1,27 @@
+#pragma once
+#include "lesson.h"
+#include "student.h"
+#include "attendance.h"
+
+
+class AttendanceSystem {
+    private:
+
+        std::vector<Lesson> lessons;
+        std::vector<Student> students;
+        std::vector<Attendance> visits;
+    public:
+        bool Lesson_Creation(int id, std::string course, std::vector<int> groups, std::string date, std::string time);
+
+        const Lesson* Find_Lesson(int id);
+        
+
+        bool Student_Card_Creation(int id, std::string name, int num);
+
+        const Student* Find_Student(int id);
+
+        void Print_Group_Students(int num);
+
+        bool Attendance_Creation(int student_id, int lesson_id, bool visit);
+
+};

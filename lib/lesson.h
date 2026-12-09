@@ -25,7 +25,3 @@ class Lesson {
         std::vector<int> getgroups() const {return groups_num; }
 };
 
-
-bool Lesson_Creation(int id, std::string course, std::vector<int> groups, std::string date, std::string time);
-
-const Lesson* Find_Lesson(int id);
