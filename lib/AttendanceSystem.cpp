@@ -65,6 +65,40 @@ void AttendanceSystem::Print_Group_Students(int num) {
             std::cout << students[a].getname() << std::endl;
         }
     }
-}
+};
+
+void AttendanceSystem::Print_Lesson_Report(int id) {
+    
+
+    const Lesson* lesson = Find_Lesson(id);
+    if (!lesson) {
+        printf("Занятие не найдено\n");
+    } else {
+        std::vector<int> groups = lesson->getgroups();
+        for (int a = 0; a < students.size(); a++) {
+            for (int g = 0; g < groups.size(); g++) {
+                if (students[a].getgroup() == groups[g]) {
+                    std::string res = "Не отмечен";
+                    for (int b = 0; b < visits.size(); b++) {
+                        if ((visits[b].getstudent() == students[a].getid()) && (visits[b].getlesson() == lesson->getid())) {
+                            if (visits[b].getappearance() == 1) {
+                                res = "Присутствовал(-а)";
+                            } else if (visits[b].getappearance() == 0) {
+                                res = "Отсутствовал(-а)";
+                            }
+                       
+                        }       
+                
+
+                    }
+
+                    std::cout << "ФИО: " << students[a].getname() << " Присутствие: " << res << std::endl;
+                } 
+
+            }
+        }
+    }
+
+};
 
 

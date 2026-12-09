@@ -24,4 +24,6 @@ class AttendanceSystem {
 
         bool Attendance_Creation(int student_id, int lesson_id, bool visit);
 
+        void Print_Lesson_Report(int id);
+
 };
