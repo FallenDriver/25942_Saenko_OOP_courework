@@ -20,7 +20,7 @@ bool AttendanceSystem::Lesson_Creation(int id, std::string course, std::vector<i
 
 
 
-const Lesson* AttendanceSystem::Find_Lesson(int id) {
+const Lesson* AttendanceSystem::Find_Lesson(int id) const {
     for (int a = 0; a < lessons.size(); a++) {
         if (lessons[a].getid() == id) {
             std::cout << "Lesson found!" << std::endl;
@@ -32,7 +32,7 @@ const Lesson* AttendanceSystem::Find_Lesson(int id) {
 
 
 
-const Student* AttendanceSystem::Find_Student(int id) {
+const Student* AttendanceSystem::Find_Student(int id) const {
     for (int a = 0; a < students.size(); a++) {
         if (students[a].getid() == id) {
             std::cout << "Student found!" << std::endl;
@@ -67,7 +67,7 @@ void AttendanceSystem::Print_Group_Students(int num) {
     }
 };
 
-void AttendanceSystem::Print_Lesson_Report(int id) {
+void AttendanceSystem::Print_Lesson_Report(int id) const {
     
 
     const Lesson* lesson = Find_Lesson(id);
@@ -102,3 +102,36 @@ void AttendanceSystem::Print_Lesson_Report(int id) {
 };
 
 
+void AttendanceSystem::Print_Student_Report(int id) const {
+    const Student* student = Find_Student(id);
+    if (!student) {
+        printf("Студент не найден\n");
+    } else {
+        std::cout << "ФИО: " << student->getname() << std::endl;
+        for (int a = 0; a < lessons.size(); a++) {
+            std::vector<int> vec = lessons[a].getgroups();
+            for (int b = 0; b < vec.size(); b++) {
+                if (vec[b] == student->getgroup()) {
+                    std::string res = "Не отмечен";
+                    for (int c = 0; c < visits.size(); c++) {
+                        if ((visits[c].getstudent() == student->getid()) && (visits[c].getlesson() == lessons[a].getid())) {
+                            if (visits[c].getappearance() == 1) {
+                                res = "Присутствовал(-а)";
+                            } else if (visits[c].getappearance() == 0) {
+                                res = "Отсутствовал(-а)";
+                            }
+                       
+                        }       
+                
+
+                    }
+
+                    std::cout << lessons[a].getcourse() << lessons[a].getdate() << lessons[a].gettime() << " Присутствие: " << res << std::endl;
+                } 
+
+            }
+        }
+    }
+        
+
+};

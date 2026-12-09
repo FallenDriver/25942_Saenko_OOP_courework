@@ -1,7 +1,12 @@
 #include <AttendanceSystem.h>
 #include <iostream>
 #include <string>
+#include "report.h"
 
+
+void Print_Report(const Report& report, const AttendanceSystem& registration) {
+    report.Print(registration);
+}
 
 
 int main() {
@@ -19,7 +24,7 @@ int main() {
         std::cout << "|       2:   Добавить студента         |" << std::endl;
         std::cout << "|       3:   Добавить занятие          |" << std::endl;
         std::cout << "|       4:   Вывести список групп      |" << std::endl;
-        std::cout << "|       5:   Вывести отчёт о занятии   |" << std::endl;
+        std::cout << "|       5:   Вывести отчёт             |" << std::endl;
         std::cout << "|       6:   Отметить студента         |" << std::endl;
         std::cout << "|                                      |" << std::endl;
         std::cout << "|______________________________________|" << std::endl;
@@ -94,15 +99,42 @@ int main() {
             registration.Print_Group_Students(num);
         } else if (a == 5) {
             int id;
+            int b;
 
             std::cout << "_______________________________________________________" << std::endl;
             std::cout << "|                                                     |" << std::endl;
-            std::cout << "|    Введите id заняия:                               |" << std::endl;
+            std::cout << "|    Выберите тип отчета (1 - занятие, 2 - студенты): |" << std::endl;
             std::cout << "|_____________________________________________________|" << std::endl;
 
-            std::cin >> id;
+            std::cin >> b;
 
-            registration.Print_Lesson_Report(id);
+            if (b == 1) {
+
+                std::cout << "_______________________________________________________" << std::endl;
+                std::cout << "|                                                     |" << std::endl;
+                std::cout << "|    Введите id отчёта:                               |" << std::endl;
+                std::cout << "|_____________________________________________________|" << std::endl;
+
+                std::cin >> id;
+                LessonReport report(id);
+                Print_Report(report, registration);
+                
+
+            } else if (b == 2) {
+                std::cout << "_______________________________________________________" << std::endl;
+                std::cout << "|                                                     |" << std::endl;
+                std::cout << "|    Введите id отчёта:                               |" << std::endl;
+                std::cout << "|_____________________________________________________|" << std::endl;
+
+                std::cin >> id;
+                StudentReport report(id);
+                Print_Report(report, registration);
+
+
+            }
+
+
+            
 
         } else if (a == 6) {
 

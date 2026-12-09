@@ -13,17 +13,18 @@ class AttendanceSystem {
     public:
         bool Lesson_Creation(int id, std::string course, std::vector<int> groups, std::string date, std::string time);
 
-        const Lesson* Find_Lesson(int id);
+        const Lesson* Find_Lesson(int id) const;
         
 
         bool Student_Card_Creation(int id, std::string name, int num);
 
-        const Student* Find_Student(int id);
+        const Student* Find_Student(int id) const;
 
         void Print_Group_Students(int num);
 
         bool Attendance_Creation(int student_id, int lesson_id, bool visit);
 
-        void Print_Lesson_Report(int id);
+        void Print_Lesson_Report(int id) const;
 
+        void Print_Student_Report(int id) const;
 };
