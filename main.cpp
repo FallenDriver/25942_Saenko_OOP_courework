@@ -18,14 +18,16 @@ int main() {
     while (a != 1) {
         std::cout << "________________________________________" << std::endl;
         std::cout << "|                                      |" << std::endl;
-        std::cout << "|          Выберите действие:          |" << std::endl;
+        std::cout << "|          Choose an option:           |" << std::endl;
         std::cout << "|                                      |" << std::endl;
-        std::cout << "|       1:   Выйти из программы        |" << std::endl;
-        std::cout << "|       2:   Добавить студента         |" << std::endl;
-        std::cout << "|       3:   Добавить занятие          |" << std::endl;
-        std::cout << "|       4:   Вывести список групп      |" << std::endl;
-        std::cout << "|       5:   Вывести отчёт             |" << std::endl;
-        std::cout << "|       6:   Отметить студента         |" << std::endl;
+        std::cout << "|       1:   Exit                      |" << std::endl;
+        std::cout << "|       2:   Add student               |" << std::endl;
+        std::cout << "|       3:   Add lesson                |" << std::endl;
+        std::cout << "|       4:   Print groups list         |" << std::endl;
+        std::cout << "|       5:   Print report              |" << std::endl;
+        std::cout << "|       6:   Mark student              |" << std::endl;
+        std::cout << "|       7:   Save marks                |" << std::endl;
+        std::cout << "|       8:   Load marks                |" << std::endl;
         std::cout << "|                                      |" << std::endl;
         std::cout << "|______________________________________|" << std::endl;
 
@@ -44,7 +46,7 @@ int main() {
             int group = 0;
             std::cout << "__________________________________________________" << std::endl;
             std::cout << "|                                                |" << std::endl;
-            std::cout << "|    Введите id, номер группы студента:          |" << std::endl;
+            std::cout << "|    Input id, group number:                     |" << std::endl;
             std::cout << "|________________________________________________|" << std::endl;
 
 
@@ -54,7 +56,7 @@ int main() {
 
             std::cout << "__________________________________________________" << std::endl;
             std::cout << "|                                                |" << std::endl;
-            std::cout << "|    Введите ФИО:                                |" << std::endl;
+            std::cout << "|    Input Name:                                 |" << std::endl;
             std::cout << "|________________________________________________|" << std::endl;
 
 
@@ -71,7 +73,7 @@ int main() {
             int groups;
             std::cout << "_______________________________________________________" << std::endl;
             std::cout << "|                                                     |" << std::endl;
-            std::cout << "|    Введите id, номера групп, дату, время:           |" << std::endl;
+            std::cout << "|    Input id, group numbers, date, time:             |" << std::endl;
             std::cout << "|_____________________________________________________|" << std::endl;
 
             std::cin >> id >> groups >> date >> time;
@@ -79,7 +81,7 @@ int main() {
 
             std::cout << "_______________________________________________________" << std::endl;
             std::cout << "|                                                     |" << std::endl;
-            std::cout << "|    Введите название предмета:                       |" << std::endl;
+            std::cout << "|    Input course name:                               |" << std::endl;
             std::cout << "|_____________________________________________________|" << std::endl;
 
             std::getline(std::cin, full_name);
@@ -91,7 +93,7 @@ int main() {
 
             std::cout << "_______________________________________________________" << std::endl;
             std::cout << "|                                                     |" << std::endl;
-            std::cout << "|    Введите номер группы:                            |" << std::endl;
+            std::cout << "|    Input group number:                              |" << std::endl;
             std::cout << "|_____________________________________________________|" << std::endl;
 
             std::cin >> num;
@@ -103,7 +105,7 @@ int main() {
 
             std::cout << "_______________________________________________________" << std::endl;
             std::cout << "|                                                     |" << std::endl;
-            std::cout << "|    Выберите тип отчета (1 - занятие, 2 - студенты): |" << std::endl;
+            std::cout << "|    Choose report type (1 - lessons, 2 - students):  |" << std::endl;
             std::cout << "|_____________________________________________________|" << std::endl;
 
             std::cin >> b;
@@ -112,7 +114,7 @@ int main() {
 
                 std::cout << "_______________________________________________________" << std::endl;
                 std::cout << "|                                                     |" << std::endl;
-                std::cout << "|    Введите id отчёта:                               |" << std::endl;
+                std::cout << "|    Input report id:                                 |" << std::endl;
                 std::cout << "|_____________________________________________________|" << std::endl;
 
                 std::cin >> id;
@@ -123,7 +125,7 @@ int main() {
             } else if (b == 2) {
                 std::cout << "_______________________________________________________" << std::endl;
                 std::cout << "|                                                     |" << std::endl;
-                std::cout << "|    Введите id отчёта:                               |" << std::endl;
+                std::cout << "|    Input report id:                                 |" << std::endl;
                 std::cout << "|_____________________________________________________|" << std::endl;
 
                 std::cin >> id;
@@ -144,19 +146,22 @@ int main() {
 
             std::cout << "_______________________________________________________" << std::endl;
             std::cout << "|                                                     |" << std::endl;
-            std::cout << "|    Введите id студента, id занятия, присутствие:    |" << std::endl;
-            std::cout << "|        (1 - присутствовал, 0 - отсутствовал)        |" << std::endl;
+            std::cout << "|    Input student id, lesson id, appearance:         |" << std::endl;
+            std::cout << "|        (1 - visited, 0 - not visited)               |" << std::endl;
             std::cout << "|_____________________________________________________|" << std::endl;
 
             std::cin >> student >> lesson >> visit;
 
             registration.Attendance_Creation(student, lesson, visit);
 
+        } else if (a == 7) {
+            registration.Save("attendance.txt");
+        } else if (a == 8) {
+            registration.Load("attendance.txt");
         }
 
 
-
-
+        
 
     }
 

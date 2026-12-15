@@ -27,4 +27,9 @@ class AttendanceSystem {
         void Print_Lesson_Report(int id) const;
 
         void Print_Student_Report(int id) const;
+
+        bool Save (const std::string& path) const;
+
+        bool Load(const std::string& path);
+
 };
